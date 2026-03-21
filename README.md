@@ -1,5 +1,7 @@
 # Chapter 2: Crypto Market Data: Order Books, Candles, and On-Chain Signals
 
+![Order Book Visualization](images/hero-order-book.png)
+
 ## Overview
 
 Market data is the lifeblood of every algorithmic trading system. In cryptocurrency markets, the diversity and volume of available data far exceed what traditional equity traders encounter. A single exchange like Bybit generates millions of order book updates, trade executions, and funding rate snapshots every day across hundreds of perpetual futures and spot pairs. Unlike equity markets where consolidated tape providers aggregate data from multiple venues, crypto traders must build their own data infrastructure — connecting to exchange WebSocket feeds, normalizing heterogeneous formats, and storing terabytes of tick-level information for backtesting and model training.
@@ -60,6 +62,8 @@ Two primary methods exist for collecting data from crypto exchanges:
 - **Parquet**: Apache Parquet is a columnar storage format optimized for analytical queries. Offers excellent compression ratios (10-20x vs CSV), fast column-level reads, and native support in pandas, polars, and Apache Arrow. This is the recommended format for crypto market data.
 
 ---
+
+![WebSocket Data Streaming](images/websocket-streaming.png)
 
 ## Section 2: Mathematical Foundation: Order Book Dynamics
 
@@ -183,6 +187,8 @@ The highest-quality signals combine multiple data sources:
 - OHLCV momentum + open interest changes for trend confirmation
 
 ---
+
+![Data Pipeline Architecture](images/data-pipeline-architecture.png)
 
 ## Section 5: Implementation in Python
 
@@ -751,6 +757,8 @@ The `feeds/orderbook.rs` module manages WebSocket connections for real-time orde
 
 ---
 
+![OHLCV Candlestick Construction](images/ohlcv-construction.png)
+
 ## Section 7: Practical Examples
 
 ### Example 1: Real-Time Order Book Analysis
@@ -847,6 +855,8 @@ Data saved to Parquet format
 ```
 
 ---
+
+![On-Chain Data Analytics](images/onchain-data.png)
 
 ## Section 8: Backtesting Framework
 
